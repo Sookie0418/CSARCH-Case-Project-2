@@ -1,25 +1,14 @@
-# CSARCH2 Case Project #2 — Group 3
+# CSARCH2 Case Project #2 - Group 3
 
-## Live Deployment
-<add your GitHub Pages URL here>
+## Machine Assigned: Machine 3 (IEEE 754 Double Precision)
 
-## Video Walkthrough
-<add YouTube URL here>
+### Specifications Covered:
+1. Convert decimal to binary double-precision (Binary with spacing, Hex, Decimal) - **Completed**
+2. Demonstrate rounding methods (Chopping, Round-up, Round-down, Round-to-nearest ties-to-even) - **In Progress**
+3. Perform arithmetic operations (Addition and Multiplication using GRS) - **In Progress**
 
-## Machines Implemented
-| Machine | Status |
-|---|---|
-| 1 — Integer | Conversion done; multiplier/divider pending |
-| 2 — FP32 | Conversion done (binary only); rounding/arithmetic pending |
-| 3 — FP64 | Copy of Machine 2, pending |
-| 6–9 — Cache | Simulator working (LRU/MRU/DM/FA, stats, log) |
+### Live Deployment
+[Insert your GitHub Pages link here]
 
-## Cache Simulation Specifications
-- Block size: parameterized (default 4 words)
-- Cache blocks: parameterized (default 8)
-- Main memory: 1024 blocks
-- Replacement policies: LRU, MRU
-- Read policy: <fill in>
-
-## Analysis
-<three test cases × two policies comparison — fill in after testing>
+### YouTube Video
+[Insert video link here]
