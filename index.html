@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSARCH2 — Computing Machine Simulator (Group 3)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Computing Machine Simulator</h1>
+    <p class="sub">CSARCH2 Case Project #2 — Group 3</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="m1"  class="tab active">Machine 1 — Integer</button>
+    <button data-tab="m2"  class="tab">Machine 2 — FP32</button>
+    <button data-tab="m3"  class="tab">Machine 3 — FP64</button>
+    <button data-tab="m6"  class="tab">Machine 6 — FA</button>
+    <button data-tab="m7"  class="tab">Machine 7 — 4-Way</button>
+    <button data-tab="m8"  class="tab">Machine 8 — DM vs FA</button>
+    <button data-tab="m9"  class="tab">Machine 9 — 8-Way</button>
+  </nav>
+
+  <main>
+    <section id="panel-m1" class="panel active"></section>
+    <section id="panel-m2" class="panel"></section>
+    <section id="panel-m3" class="panel"></section>
+    <section id="panel-m6" class="panel"></section>
+    <section id="panel-m7" class="panel"></section>
+    <section id="panel-m8" class="panel"></section>
+    <section id="panel-m9" class="panel"></section>
+  </main>
+
+  <script src="shared/binary-format.js"></script>
+  <script src="shared/ieee754-core.js"></script>
+  <script src="machines/machine1-integer.js"></script>
+  <script src="machines/machine2-fp32.js"></script>
+  <script src="machines/machine3-fp64.js"></script>
+  <script src="machines/cache.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
