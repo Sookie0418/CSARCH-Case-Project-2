@@ -3,41 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CSARCH2 — Computing Machine Simulator (Group 3)</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Machine 3 — IEEE 754 Double Precision</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #1e293b; --ink: #e2e8f0; --muted: #94a3b8;
+      --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+    header { padding: 1.5rem 2rem; border-bottom: 1px solid #334155; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header .sub { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
+    main { padding: 1.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    h3 { font-size: 1rem; color: var(--accent); margin: 1.5rem 0 .5rem; }
+    .card { background: var(--panel); border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: .75rem; }
+    .field { display: flex; flex-direction: column; gap: .25rem; }
+    .field label { font-size: .8rem; color: var(--muted); }
+    .field input { background: #0b1424; color: var(--ink); border: 1px solid #334155; padding: .4rem .6rem; border-radius: 6px; font-family: var(--mono); font-size: .9rem; min-width: 200px; }
+    button.primary { background: var(--accent); color: #0f172a; border: none; padding: .5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.primary:hover { filter: brightness(1.1); }
+    .out { background: #0b1424; border: 1px dashed #334155; border-radius: 6px; padding: .75rem 1rem; font-family: var(--mono); font-size: .85rem; white-space: pre-wrap; word-break: break-all; min-height: 2rem; }
+    .out .err { color: var(--err); }
+    .mono { font-family: var(--mono); }
+    .sign { color: #f87171; font-weight: 700; }
+    .exp  { color: #60a5fa; font-weight: 700; }
+    .mant { color: #34d399; font-weight: 700; }
+    .todo { color: var(--warn); font-style: italic; }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Computing Machine Simulator</h1>
+    <h1>Machine 3 — IEEE 754 Double Precision (64-bit)</h1>
     <p class="sub">CSARCH2 Case Project #2 — Group 3</p>
   </header>
 
-  <nav class="tabs" id="tabs">
-    <button data-tab="m1"  class="tab active">Machine 1 — Integer</button>
-    <button data-tab="m2"  class="tab">Machine 2 — FP32</button>
-    <button data-tab="m3"  class="tab">Machine 3 — FP64</button>
-    <button data-tab="m6"  class="tab">Machine 6 — FA</button>
-    <button data-tab="m7"  class="tab">Machine 7 — 4-Way</button>
-    <button data-tab="m8"  class="tab">Machine 8 — DM vs FA</button>
-    <button data-tab="m9"  class="tab">Machine 9 — 8-Way</button>
-  </nav>
-
   <main>
-    <section id="panel-m1" class="panel active"></section>
-    <section id="panel-m2" class="panel"></section>
-    <section id="panel-m3" class="panel"></section>
-    <section id="panel-m6" class="panel"></section>
-    <section id="panel-m7" class="panel"></section>
-    <section id="panel-m8" class="panel"></section>
-    <section id="panel-m9" class="panel"></section>
+    <!-- SECTION 1: CONVERSION -->
+    <div class="card">
+      <h3>1. Convert decimal to binary double-precision</h3>
+      <div class="row">
+        <div class="field">
+          <label>Decimal value (or NaN / Infinity / -Infinity)</label>
+          <input id="m3-val" type="text" value="12.375" />
+        </div>
+        <button class="primary" id="m3-go">Convert</button>
+      </div>
+      <div class="out" id="m3-out">—</div>
+    </div>
+
+    <!-- SECTION 2: ROUNDING -->
+    <div class="card">
+      <h3>2. Demonstrate rounding methods</h3>
+      <div class="out todo">Not yet implemented — Groupmate 1 handles this.</div>
+    </div>
+
+    <!-- SECTION 3: ARITHMETIC -->
+    <div class="card">
+      <h3>3. Perform arithmetic operations (Addition and Multiplication using GRS)</h3>
+      <div class="out todo">Not yet implemented — Groupmate 2 handles this.</div>
+    </div>
   </main>
 
-  <script src="shared/binary-format.js"></script>
-  <script src="shared/ieee754-core.js"></script>
-  <script src="machines/machine1-integer.js"></script>
-  <script src="machines/machine2-fp32.js"></script>
-  <script src="machines/machine3-fp64.js"></script>
-  <script src="machines/cache.js"></script>
-  <script src="app.js"></script>
+  <script>
+    // --- BINARY SPACING ---
+    function renderIeeeBinary(bits) {
+      // 64-bit: 1 sign bit, 11 exponent bits, 52 mantissa bits
+      return `<span class="sign">${bits[0]}</span> <span class="exp">${bits.slice(1, 12)}</span> <span class="mant">${bits.slice(12)}</span>`;
+    }
+
+    // --- HEX CONVERSION ---
+    function bitsToHex(bits) {
+      let hex = "";
+      for (let i = 0; i < bits.length; i += 4) {
+        hex += parseInt(bits.slice(i, i + 4), 2).toString(16).toUpperCase();
+      }
+      return "0x" + hex;
+    }
+
+    // --- DECIMAL CONVERSION ---
+    function bitsToDecimal(bits) {
+      const sign = bits[0] === "1" ? -1 : 1;
+      const exponent = parseInt(bits.slice(1, 12), 2);
+      const mantissa = parseInt(bits.slice(12), 2);
+      const bias = 1023;
+
+      if (exponent === 2047) {
+        return mantissa === 0 ? (sign === 1 ? "Infinity" : "-Infinity") : "NaN";
+      }
+      if (exponent === 0) {
+        return sign * Math.pow(2, 1 - bias) * (mantissa / Math.pow(2, 52));
+      }
+      return sign * Math.pow(2, exponent - bias) * (1 + mantissa / Math.pow(2, 52));
+    }
+
+    // --- CORE LOGIC ---
+    function decimalToBits(num) {
+      const f = new Float64Array([num]); 
+      const u = new BigUint64Array(f.buffer);
+      return u[0].toString(2).padStart(64, "0");
+    }
+
+    function classifyIeee(bits) {
+      const exp = bits.slice(1, 12); 
+      const mant = bits.slice(12);
+      if (/^1+$/.test(exp) && /^0+$/.test(mant)) return "Infinity";
+      if (/^1+$/.test(exp) && !/^0+$/.test(mant)) return "NaN";
+      if (/^0+$/.test(exp) && /^0+$/.test(mant)) return "Zero";
+      if (/^0+$/.test(exp)) return "Subnormal";
+      return "Normal";
+    }
+
+    function parseDecimalInput(raw) {
+      const t = String(raw).trim();
+      if (t === "NaN") return NaN;
+      if (t === "Infinity" || t === "+Infinity") return Infinity;
+      if (t === "-Infinity") return -Infinity;
+      const n = Number(t); 
+      if (Number.isNaN(n) && t !== "NaN") throw new Error("Invalid decimal input"); 
+      return n;
+    }
+
+    // --- UI BINDING ---
+    document.getElementById("m3-go").addEventListener("click", () => {
+      const out = document.getElementById("m3-out");
+      try {
+        const rawInput = document.getElementById("m3-val").value;
+        const num = parseDecimalInput(rawInput);
+        const bits = decimalToBits(num);
+        
+        const classification = classifyIeee(bits);
+        const binaryHtml = renderIeeeBinary(bits);
+        const hex = bitsToHex(bits);
+        const decimal = bitsToDecimal(bits);
+
+        out.innerHTML = `
+          <div><strong>Classification:</strong> ${classification}</div>
+          <div><strong>Binary (spaced):</strong> ${binaryHtml}</div>
+          <div><strong>Hexadecimal:</strong> ${hex}</div>
+          <div><strong>Decimal:</strong> ${decimal}</div>
+        `;
+      } catch (e) { 
+        out.innerHTML = `<span class="err">${e.message}</span>`; 
+      }
+    });
+
+    // Run on load
+    document.getElementById("m3-go").click();
+  </script>
 </body>
 </html>
