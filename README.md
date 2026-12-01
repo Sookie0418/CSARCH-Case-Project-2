@@ -15,14 +15,6 @@ Input a value in decimal or binary form, choose a precision mode, and enter the 
 - **Fraction bits** — keep N bits after the binary point (fixed-point cut).
 - **Fraction digits** — keep N digits after the decimal point (fixed-point cut).
 
-The unit follows the input format: decimal → digits, binary → bits. The page shows the truncated significand, the discarded bits (GRS) or digits, and the result of all four methods:
-
-- **Chopping** — truncate toward zero
-- **Round-up** — toward +∞
-- **Round-down** — toward −∞
-- **Round-to-nearest, ties-to-even** — compare G, R and S; on an exact tie keep the last bit/digit even
-
-All arithmetic uses exact `BigInt` rationals, so the demonstration is not affected by JavaScript floating-point error.
 
 ### Live Deployment
 [Insert your GitHub Pages link here]
