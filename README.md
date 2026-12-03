@@ -5,7 +5,7 @@
 ### Specifications Covered:
 1. Convert decimal to binary double-precision (Binary with spacing, Hex, Decimal) - **Completed**
 2. Demonstrate rounding methods (Chopping, Round-up, Round-down, Round-to-nearest ties-to-even) - **Completed**
-3. Perform arithmetic operations (Addition and Multiplication using GRS) - **In Progress**
+3. Perform arithmetic operations (Addition and Multiplication using GRS) - **Checking**
 
 ### Rounding methods (Section 2)
 Input a value in decimal or binary form, choose a precision mode, and enter the target number of bits or digits. Four modes are available:
