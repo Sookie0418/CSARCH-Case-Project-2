@@ -18,19 +18,27 @@ function bitsToHex(bits) {
 
 // Converts the 64-bit binary string to a standard Decimal number
 function bitsToDecimal(bits) {
-  const sign = bits[0] === "1" ? -1 : 1;
+  const signBit = bits[0]; // Just grab the string '0' or '1' directly
   const exponent = parseInt(bits.slice(1, 12), 2);
   const mantissa = parseInt(bits.slice(12), 2);
   const bias = 1023;
 
   // Special cases
   if (exponent === 2047) {
-    return mantissa === 0 ? (sign === 1 ? "-Infinity" : "Infinity") : "NaN";
+    if (mantissa === 0) {
+      return signBit === "1" ? "-Infinity" : "Infinity";
+    }
+    return "NaN";
   }
+  
   // Subnormals and Zero
   if (exponent === 0) {
-    return sign * Math.pow(2, 1 - bias) * (mantissa / Math.pow(2, 52));
+    if (mantissa === 0) return signBit === "1" ? "-0" : "0";
+    const val = Math.pow(2, 1 - bias) * (mantissa / Math.pow(2, 52));
+    return signBit === "1" ? -val : val;
   }
+  
   // Normal numbers
-  return sign * Math.pow(2, exponent - bias) * (1 + mantissa / Math.pow(2, 52));
+  const val = Math.pow(2, exponent - bias) * (1 + mantissa / Math.pow(2, 52));
+  return signBit === "1" ? -val : val;
 }
