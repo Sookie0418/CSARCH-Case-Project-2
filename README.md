@@ -6,7 +6,7 @@
 **Website Link:** https://sookie0418.github.io/CSARCH-Case-Project-2/
 
 ### YouTube Video
-**Video Link:** [Insert video link here]
+**Video Link:** https://youtu.be/F5vspyqeUHE
 
 ---
 
